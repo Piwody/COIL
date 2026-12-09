@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear tarea</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.bunny.net"><link href="https://fonts.bunny.net/css?family=Nunito:300,400,600,700" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<script src="js/icons.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/crud-form.js"></script>
+<script>
+  mountForm({
+    active: 'tasks', repo: 'tasks', formUrl: 'task-form.html', listUrl: 'tasks.html',
+    titles: { create: 'Crear tarea', edit: 'Editar tarea', view: 'Detalle de la tarea' },
+    placeholders: { name: 'Nombre de la tarea', category: 'Categoría de la tarea', description: 'Describe la tarea' },
+    createdMsg: 'Tarea creada correctamente.', updatedMsg: 'Tarea actualizada correctamente.',
+    notFoundMsg: 'La tarea solicitada no existe.',
+    assoc: { key: 'task_id', otherKey: 'model_id', otherRepo: 'models', title: 'Modelos asociados',
+             empty: 'Esta tarea no tiene modelos asociados.', deleted: 'Modelo eliminado' }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar Sesión / Registrarse</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.bunny.net"><link href="https://fonts.bunny.net/css?family=Nunito:300,400,600,700" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="welcome-page">
+  <div class="welcome-card">
+    <h1>Bienvenido</h1>
+    <p class="lead">Elige una opción para continuar</p>
+    <div class="welcome-actions">
+      <a href="register.html" class="welcome-btn green"> Registrate</a>
+      <a href="login.html" class="welcome-btn blue"> Iniciar Sesión</a>
+    </div>
+    <p class="welcome-foot">¿Problemas? <a href="mailto:soporte@ejemplo.com">Contáctanos</a></p>
+  </div>
+  <script src="js/store.js"></script>
+  <script>
+    
+    if (Auth.current()) window.location.replace('dashboard.html');
+  </script>
+</body>
+</html>

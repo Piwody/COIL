@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.bunny.net"><link href="https://fonts.bunny.net/css?family=Nunito:300,400,600,700" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+  <div class="auth-box">
+    <div class="auth-logo"><img src="img/logo.png" alt="Logo"></div>
+    <div class="auth-card">
+      <p class="auth-msg">Sign in to start your session</p>
+      <div id="flash"></div>
+      <form id="auth-form" novalidate>
+        <div class="input-group">
+          <input id="email" name="email" type="email" class="form-control" placeholder="Email Address" autocomplete="email" autofocus>
+          <span class="input-group-text"><span id="i-env"></span></span>
+          <div class="invalid-feedback" data-error-for="email"></div>
+        </div>
+        <div class="input-group">
+          <input id="password" name="password" type="password" class="form-control" placeholder="Password" autocomplete="current-password">
+          <span class="input-group-text"><span id="i-lock"></span></span>
+          <div class="invalid-feedback" data-error-for="password"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+      <p class="auth-link"><a href="forgot.html">Forgot Your Password?</a></p>
+    </div>
+  </div>
+<script src="js/icons.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth-pages.js"></script>
+<script>
+  document.getElementById('i-env').innerHTML = icon('envelope', 16);
+  document.getElementById('i-lock').innerHTML = icon('lock', 16);
+  mountAuthForm('login');
+</script>
+</body>
+</html>

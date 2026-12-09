@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel De Control</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.bunny.net"><link href="https://fonts.bunny.net/css?family=Nunito:300,400,600,700" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<script src="js/icons.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shell.js"></script>
+<script>
+  const el = Shell.mount('dashboard');
+  if (el) {
+    const box = function (cls, big, label, ico, href, footer) {
+      return '<div class="small-box ' + cls + '">' +
+        '<div class="inner"><h3>' + big + '</h3><p>' + label + '</p></div>' +
+        '<div class="bg-icon">' + icon(ico, 70) + '</div>' +
+        '<a href="' + href + '" class="small-box-footer">' + footer + ' ' + icon('arrow', 16) + '</a></div>';
+    };
+ 
+    const contar = function (tipo) { return Store.tasks.all().filter(t => (t.approval || 'pendiente') === tipo).length; };
+    el.innerHTML =
+      '<h1 class="content-title">Panel De Control</h1>' +
+      '<div class="small-boxes">' +
+        box('bg-info', Store.clients.all().length, 'Total Clientes', 'chart', '#', 'Más información') +
+        box('bg-success', Store.users.all().length, 'Usuarios Registrados', 'userplus', '#', 'Más información') +
+        box('bg-warning', Store.models.all().length, 'Modelos de IA', 'archive', 'models.html', 'Ver modelos') +
+        box('bg-danger', Store.tasks.all().length, 'Tareas', 'tasks', 'tasks.html', 'Ver tareas') +
+        box('bg-success', contar('aprobada'), 'Tareas aprobadas', 'pie', 'tasks.html', 'Ver tareas') +
+        box('bg-warning', contar('pendiente'), 'Tareas pendientes', 'pie', 'tasks.html', 'Ver tareas') +
+      '</div>';
+  }
+</script>
+</body>
+</html>

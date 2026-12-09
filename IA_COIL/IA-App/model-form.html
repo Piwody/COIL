@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear modelo</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.bunny.net"><link href="https://fonts.bunny.net/css?family=Nunito:300,400,600,700" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<script src="js/icons.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/crud-form.js"></script>
+<script>
+  mountForm({
+    active: 'models', repo: 'models', formUrl: 'model-form.html', listUrl: 'models.html',
+    titles: { create: 'Crear modelo', edit: 'Editar modelo', view: 'Detalle del modelo' },
+    placeholders: { name: 'Nombre del modelo', category: 'Categoría del modelo', description: 'Describe el modelo' },
+    createdMsg: 'Modelo creado correctamente.', updatedMsg: 'Modelo actualizado correctamente.',
+    notFoundMsg: 'El modelo solicitado no existe.',
+    assoc: { key: 'model_id', otherKey: 'task_id', otherRepo: 'tasks', title: 'Tareas asociadas',
+             empty: 'Este modelo no tiene tareas asociadas.', deleted: 'Tarea eliminada' }
+  });
+</script>
+</body>
+</html>
